@@ -16,11 +16,29 @@ Ein Projekt von Oliver, gemeinsam mit Claude und GPT entwickelt. Claude übernim
 
 ## Was in den Schubladen liegt
 
-| | Worauf hast du Lust? | Was wäre, wenn … |
-|---|---|---|
-| [![Schrottgott](docs/bilder/schrottgott.jpg)](https://oliverwebdev.github.io/schrottgott/) | **Dampf ablassen**<br>[Schrottgott spielen](https://oliverwebdev.github.io/schrottgott/)<br>[Quellcode](https://github.com/Oliverwebdev/schrottgott) | … der Schrott zurückschlägt?<br>Arena-Kampf, in dem du Haushaltsgeräte zu Waffen verschweißt. |
-| [![Fundling](docs/bilder/fundling.jpg)](https://fundling.onrender.com) | **Ruhe finden**<br>[Fundling spielen](https://fundling.onrender.com)<br>[Quellcode](https://github.com/Oliverwebdev/fundling) | … ein Fingerhut ein Hut wäre?<br>Ein kleines Wesen, das von dir lernt, wofür unsere Dinge da sind. |
-| ![Nachtpost](docs/bilder/nachtpost.jpg) | **Etwas fühlen**<br>Nachtpost liegt in diesem Repo<br>[Quellcode](spiele/nachtpost) | … ungesagte Worte einen Schatten werfen?<br>Fünf Briefe durch eine Stadt tragen, in der es nicht mehr Morgen wird. |
+### Schrottgott, zum Dampf ablassen
+
+[![Schrottgott: ein orangefarbener Roboter mit Toaster und Lautsprecher zwischen wütenden Mülltonnen](docs/bilder/schrottgott.jpg)](https://oliverwebdev.github.io/schrottgott/)
+
+*Was wäre, wenn der Schrott zurückschlägt?* Arena-Kampf, in dem du Haushaltsgeräte zu Waffen verschweißt.
+
+**[Schrottgott spielen](https://oliverwebdev.github.io/schrottgott/)** oder [Quellcode ansehen](https://github.com/Oliverwebdev/schrottgott)
+
+### Fundling, zum Ruhe finden
+
+[![Fundling: ein kleines Filzwesen mit einem Fingerhut auf dem Kopf](docs/bilder/fundling.jpg)](https://fundling.onrender.com)
+
+*Was wäre, wenn ein Fingerhut ein Hut wäre?* Ein kleines Wesen, das von dir lernt, wofür unsere Dinge da sind.
+
+**[Fundling spielen](https://fundling.onrender.com)** oder [Quellcode ansehen](https://github.com/Oliverwebdev/fundling)
+
+### Nachtpost, um etwas zu fühlen
+
+![Nachtpost: eine Botin mit rotem Schal und leuchtendem Brief in einer nächtlichen Stadt](docs/bilder/nachtpost.jpg)
+
+*Was wäre, wenn ungesagte Worte einen Schatten werfen?* Fünf Briefe durch eine Stadt tragen, in der es nicht mehr Morgen wird.
+
+Nachtpost liegt in diesem Repo und startet mit der Seite: [Quellcode ansehen](spiele/nachtpost)
 
 ## Selbst ausprobieren
 
