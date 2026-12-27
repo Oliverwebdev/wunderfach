@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Nachtpost</title>
+<meta name="claude:search" content="Nachtpost ist ein animiertes Action-Adventure in der Draufsicht, spielbar im Browser. Eine kleine Botin trägt in einer Stadt ohne Morgen fünf Briefe aus. Der leuchtende Brief ist Waffe, Lampe und Schlüssel zugleich: werfen, schweben lassen, zurückrufen. Mit Rätseln, Schattengegnern, Bossen, Verbesserungen und Geschichte. Tastatur, Maus oder Touch.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>@font-face{font-family:'Federo';src:url(schrift/federo-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Reenie Beanie';src:url(schrift/reenie-beanie-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Alegreya Sans';src:url(schrift/alegreya-sans-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}@font-face{font-family:'Alegreya Sans';src:url(schrift/alegreya-sans-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}@font-face{font-family:'Alegreya Sans';src:url(schrift/alegreya-sans-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}.zurueck{position:absolute;right:1.2rem;top:1.1rem;padding:.6rem .4rem;color:#fff0d6;font:500 1rem "Alegreya Sans",sans-serif;text-underline-offset:.25em}</style>
+<style>
+:root{color-scheme:dark;--paper:#fff0d6;--ink:#1b1730;--wax:#d8343f;--night:#17142b;--soft:#cdbfd6}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--paper);font:18px/1.45 "Alegreya Sans",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.lay{position:fixed;inset:0;display:none}.lay.on{display:block}
+h1,h2,button,.who{font-family:Federo,"Alegreya Sans",sans-serif;font-weight:400}
+button{font-size:19px;color:var(--ink);background:var(--paper);border:0;border-radius:4px;padding:11px 22px;min-height:46px;cursor:pointer;transition:transform .12s,background .12s}
+button:hover{background:#fff;transform:translateY(-2px)}button:focus-visible{outline:3px solid var(--wax);outline-offset:3px}
+button.q{background:#0006;color:var(--paper)}button.q:hover{background:#000a}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c"></canvas>
+<style>
+#title .in{position:absolute;left:clamp(20px,7vw,110px);top:clamp(24px,11vh,120px);max-width:min(480px,88vw)}
+#title h1{font-size:clamp(56px,10vw,118px);line-height:.95;margin:0 0 12px;text-shadow:0 4px 30px #0008}
+#title p{margin:0 0 24px;font-size:20px;max-width:34ch;text-shadow:0 1px 8px #000a}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+#keys{margin-top:22px!important;font-size:16px!important;color:var(--soft)}
+</style>
+<div class="lay on" id="title"><a class="zurueck" href="../../nachtpost/index.html">Zurück ins Wunderfach</a><div class="in"><h1>Nachtpost</h1><p>In dieser Stadt wird es nicht mehr Morgen. Fünf Briefe liegen noch da. Jemand muss sie austragen.</p>
+<div class="row"><button id="bNew">Neue Schicht</button><button id="bCont" hidden>Weiter</button><button id="bCalm" class="q" aria-pressed="false">Ruhiger Modus: aus</button></div>
+<p id="keys"></p></div></div>
+<style>
+#hud{pointer-events:none;transition:opacity 1s}#hud.on{display:block}
+#hearts{position:absolute;left:18px;top:14px;display:flex;gap:7px}
+#hearts i{width:25px;height:25px;border-radius:50%;background:var(--wax);box-shadow:inset 0 0 0 4px #b3222e,0 2px 5px #0008;transition:transform .25s,background .25s}
+#hearts i.off{background:#0007;box-shadow:inset 0 0 0 2px #fff3;transform:scale(.72)}
+#snip{position:absolute;left:19px;top:48px;font-size:17px;text-shadow:0 1px 4px #000}
+#place{position:absolute;left:0;right:0;top:20%;text-align:center;opacity:0;transition:opacity 1s;text-shadow:0 2px 20px #000}
+#place.on{opacity:1}#place h2{font-size:clamp(38px,6vw,68px);line-height:1.05;margin:0}
+#radio{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;width:min(620px,calc(100vw - 32px));text-align:center;font-size:clamp(21px,2vw,26px);font-weight:500;opacity:0;transition:opacity .35s;text-shadow:0 1px 3px #000,0 0 14px #000}
+#radio.on{opacity:1}
+#bPause{pointer-events:auto;position:absolute;right:14px;top:12px;padding:0;width:46px;background:#0005;color:var(--paper)}
+#boss{position:absolute;left:50%;transform:translateX(-50%);top:16px;width:min(420px,46vw);text-align:center;display:none;font-family:Federo}
+#boss b{display:block;height:7px;margin-top:4px;background:#0008;border-radius:4px;overflow:hidden}#boss b i{display:block;height:100%;background:var(--wax);transition:width .25s}
+#bDash{pointer-events:auto;display:none;position:absolute;right:24px;bottom:24px;width:78px;height:78px;border-radius:50%;padding:0;font-size:16px;background:#fff3;color:var(--paper)}
+body.touch #bDash{display:block}body.touch #radio{bottom:112px}
+</style>
+<div class="lay" id="hud"><div id="hearts"></div><div id="snip"></div><div id="boss"><span id="bossN"></span><b><i id="bossB"></i></b></div>
+<div id="place"><h2 id="placeN"></h2><span id="placeS"></span></div><div id="radio" role="status"></div>
+<button id="bPause" aria-label="Pause">II</button><button id="bDash">Sprung</button></div>
+<style>
+#dlg{cursor:pointer}#dlg .box{position:absolute;left:50%;bottom:clamp(16px,6vh,60px);transform:translateX(-50%);width:min(680px,calc(100vw - 28px));background:var(--ink);padding:18px 24px 20px;border-radius:6px;min-height:120px;box-shadow:0 12px 50px #000a}
+#dlg .who{font-size:18px;color:#ff9c8f}#dlg .tx{font-size:23px;line-height:1.3;margin-top:4px}
+#dlg.brief .box{background:var(--paper);color:#2b2440;bottom:50%;transform:translate(-50%,50%) rotate(-1.2deg);padding:34px 38px;width:min(540px,calc(100vw - 36px));font-family:"Reenie Beanie",cursive}
+#dlg.brief .tx{font-size:36px;line-height:1.02;white-space:pre-line}#dlg.brief .who{display:none}
+#dlg .nx{position:absolute;right:16px;bottom:8px;font:15px "Alegreya Sans",sans-serif;opacity:.65}
+#up,#pause{background:#0d0a1cb0}#fin{background:#2b163566;text-shadow:0 1px 10px #1b1730}#fin button{text-shadow:none}
+.mid{position:absolute;inset:0;overflow:auto;display:grid;align-content:center;justify-items:center;gap:18px;padding:20px;text-align:center}
+.mid h2{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0}.mid p{margin:0;max-width:46ch}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(860px,100%)}
+#cards button{display:grid;align-content:start;gap:8px;padding:20px;text-align:left;font-size:25px;min-height:170px}
+#cards button span{font:17px/1.35 "Alegreya Sans",sans-serif}
+@media(max-width:640px){#cards{grid-template-columns:1fr;gap:10px}#cards button{min-height:0;padding:14px 18px}}
+</style>
+<div class="lay" id="dlg"><div class="box"><div class="who"></div><div class="tx"></div><div class="nx">weiter</div></div></div>
+<div class="lay" id="up"><div class="mid"><h2>Die Tasche ist leichter geworden</h2><p>Was nimmst du mit auf den nächsten Weg?</p><div id="cards"></div></div></div>
+<div class="lay" id="pause"><div class="mid"><h2>Kurze Pause</h2><p id="pInfo"></p><div class="row" style="justify-content:center"><button id="bRes">Weiter</button><button id="bSnd" class="q">Ton: an</button><button id="bLant" class="q">Zur letzten Laterne</button><button id="bQuit" class="q">Zum Titel</button></div></div></div>
+<div class="lay" id="fin"><div class="mid"><h2>Zugestellt</h2><p id="fInfo"></p><button id="bAgain">Zum Titel</button></div></div>
+<script src="data.js"></script><script src="game.js"></script><script src="draw.js"></script><script src="main.js"></script>
+</body></html>

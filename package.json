@@ -1,0 +1,30 @@
+{
+  "name": "wunderfach",
+  "version": "0.1.0",
+  "description": "Olivers Browserspiele in einem Schrank. Jede Schublade ist ein Spiel.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node bauen.mjs",
+    "start": "node bauen.mjs && node server.mjs",
+    "test": "node bauen.mjs && node pruefen.mjs",
+    "figuren": "node werkstatt/ausschneiden.mjs",
+    "schubladen": "node werkstatt/rendern.mjs alles",
+    "buehnen": "node werkstatt/rendern.mjs breit",
+    "filme": "node werkstatt/filmen.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/instrument-sans": "6.0.0",
+    "@fontsource/alegreya-sans": "6.0.1",
+    "@fontsource/caprasimo": "6.0.0",
+    "@fontsource/federo": "6.0.0",
+    "@fontsource/reenie-beanie": "6.0.0",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "sharp": "0.35.6",
+    "three": "0.188.0"
+  }
+}

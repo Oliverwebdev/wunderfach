@@ -1,0 +1,11 @@
+// Macht die Bilder für README und Doku aus der gebauten Seite: node werkstatt/bilder.mjs
+import { mkdtempSync } from 'node:fs'; import { execFileSync } from 'node:child_process'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; import { chromium } from 'playwright-core'; import { CHROME } from './pfade.mjs'; import { starten } from '../server.mjs';
+const srv = await starten(0), U = `http://localhost:${srv.address().port}`, b = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] }), t = mkdtempSync(join(tmpdir(), 'wf-'));
+const p = await b.newPage({ viewport: { width: 1200, height: 800 } }); await p.goto(U + '/index.html'); await p.waitForTimeout(600); const clip = { x: 0, y: 0, width: 1200, height: 800 };
+// Öffnen von Hand Bild für Bild stellen, damit die Animation unabhängig vom Rechner gleich aussieht
+await p.addStyleTag({ content: '.streifen, .name { transition: none !important; }' }); let n = 0; const bild = async () => p.screenshot({ path: join(t, `f${String(n++).padStart(3, '0')}.png`), clip });
+await p.screenshot({ path: 'docs/bilder/schrank.jpg', type: 'jpeg', quality: 88, clip }); const stell = (i, k) => p.evaluate(([i, k]) => { const l = document.querySelectorAll('.lade')[i], w = getComputedStyle(document.documentElement), q = k / 7; l.querySelector('.streifen').style.backgroundPosition = `${q * 100}% 0`; l.querySelector('.name').style.transform = `translate(0, ${parseFloat(w.getPropertyValue('--weg')) * q}%) scale(${1 + (w.getPropertyValue('--mass') - 1) * q})`; }, [i, k]);
+for (const i of [0, 1, 2]) { for (let k = 0; k < 8; k++) { await stell(i, k); await bild(); } for (let k = 0; k < 9; k++) await bild(); for (let k = 7; k >= 0; k--) { await stell(i, k); await bild(); } }
+execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '15', '-i', join(t, 'f%03d.png'), '-vf', 'scale=840:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=160:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=rectangle', 'docs/bilder/schrank.gif']);
+for (const s of ['schrottgott', 'fundling', 'nachtpost']) { const q = await b.newPage({ viewport: { width: 1440, height: 690 } }); await q.goto(`${U}/${s}/index.html`); await q.waitForTimeout(500); await q.screenshot({ path: `docs/bilder/${s}.jpg`, type: 'jpeg', quality: 86 }); }
+await b.close(); srv.close();

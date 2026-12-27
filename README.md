@@ -1,0 +1,99 @@
+# Wunderfach
+
+**Mach auf. Was wäre, wenn …?**
+
+Wunderfach ist ein Schrank voller kostenloser Browserspiele. Jede Schublade öffnet eine kleine Welt, die mit einer seltsamen Frage beginnt.
+
+Ein Projekt von Oliver, gemeinsam mit Claude und GPT entwickelt. Claude übernimmt die technische Umsetzung, GPT hinterfragt Entwürfe und Entscheidungen. Oliver gibt die Richtung vor und entscheidet, was bleibt.
+
+[English version](README.en.md) · [Wie die Seite entstanden ist](docs/ENTSTEHUNG.md) · [Ein Spiel aufnehmen](CONTRIBUTING.md) · [Änderungen](CHANGELOG.md)
+
+![Der gelbe Schrank: Drei Schubladen gehen nacheinander auf](docs/bilder/schrank.gif)
+
+[Dasselbe als Standbild](docs/bilder/schrank.jpg)
+
+> **Stand:** Die Seite ist fertig gebaut, aber noch nicht online. „Wunderfach“ ist ein Arbeitstitel. Fundling und Schrottgott kannst du schon spielen.
+
+## Was in den Schubladen liegt
+
+| | Worauf hast du Lust? | Was wäre, wenn … |
+|---|---|---|
+| [![Schrottgott](docs/bilder/schrottgott.jpg)](https://oliverwebdev.github.io/schrottgott/) | **Dampf ablassen**<br>[Schrottgott spielen](https://oliverwebdev.github.io/schrottgott/)<br>[Quellcode](https://github.com/Oliverwebdev/schrottgott) | … der Schrott zurückschlägt?<br>Arena-Kampf, in dem du Haushaltsgeräte zu Waffen verschweißt. |
+| [![Fundling](docs/bilder/fundling.jpg)](https://fundling.onrender.com) | **Ruhe finden**<br>[Fundling spielen](https://fundling.onrender.com)<br>[Quellcode](https://github.com/Oliverwebdev/fundling) | … ein Fingerhut ein Hut wäre?<br>Ein kleines Wesen, das von dir lernt, wofür unsere Dinge da sind. |
+| ![Nachtpost](docs/bilder/nachtpost.jpg) | **Etwas fühlen**<br>Nachtpost liegt in diesem Repo<br>[Quellcode](spiele/nachtpost) | … ungesagte Worte einen Schatten werfen?<br>Fünf Briefe durch eine Stadt tragen, in der es nicht mehr Morgen wird. |
+
+## Selbst ausprobieren
+
+Benötigt Node.js 22 oder neuer.
+
+```bash
+git clone https://github.com/Oliverwebdev/wunderfach.git
+cd wunderfach
+npm install
+npm start
+```
+
+Danach http://localhost:8000 öffnen.
+
+## Was die Seite ausmacht
+
+- **Auswahl nach Laune.** Es gibt keine Genres, Filter oder Sternchen, nur die Frage, worauf du heute Lust hast.
+- **Echte Figuren.** In jeder Schublade stehen die Figuren aus dem Spiel selbst, als kleine Papierbühne in 3D gebaut und vorab gerendert.
+- **Kein Konto, keine Statistik.** Der Schrank und Nachtpost laden Schriften, Bilder und Filme nur von der eigenen Adresse. Was du zuletzt gespielt hast, merkt sich dein Browser. Fundling und Schrottgott öffnen sich unter ihren eigenen Adressen, Schrottgott lädt dort Schriften von Google.
+- **Offen erzählt.** Bei jedem Spiel steht, was Claude und GPT beigetragen haben und worüber sie uneins waren.
+
+## Wer macht was?
+
+| | Aufgabe |
+|---|---|
+| **Oliver** | Idee, Richtung, Auswahl der Spiele, letzte Entscheidung |
+| **Claude Opus 5.6** (Anthropic) | Schrank-Idee, Gestaltung, Code, Bilder, Tests |
+| **GPT 6.3 Astra** (OpenAI) | Namensvorschläge, Leitfrage „Was wäre, wenn …?“, Auswahl nach Laune, Texte, Kritik nach jedem Schritt |
+
+GPT hat nur Bildschirmfotos und Claudes Berichte gesehen, nicht den Code und nicht die laufende Seite. Der [Bericht zur Entstehung](docs/ENTSTEHUNG.md) zeigt, was das verändert hat.
+
+## Wo die Spiele laufen
+
+| Spiel | Läuft | Warum |
+|---|---|---|
+| Schrottgott | extern auf GitHub Pages | Spielstände liegen im Browser und hängen an der Adresse |
+| Fundling | extern auf Render | derselbe Grund |
+| Nachtpost | in dieser Seite unter `/spielen/nachtpost/` | hatte noch keine öffentliche Adresse |
+
+## Technik
+
+Reines HTML, CSS und etwas JavaScript, ohne Framework. Ein Build-Skript erzeugt aus einer Datendatei alle Seiten.
+
+| Ort | Inhalt |
+|---|---|
+| `daten/spiele.js` | Alle Spiele mit Texten, Steuerung und Adresse |
+| `bauen.mjs` | Baut die fertige Seite nach `dist/` |
+| `src/` | Stil und Verhalten der Seite |
+| `werkstatt/` | Rendert Schubladen und Bühnen mit Three.js, nimmt die Spielausschnitte auf |
+| `spiele/nachtpost/` | Das Spiel Nachtpost |
+| `pruefen.mjs` | Klickt die Seite im echten Browser durch |
+
+| Befehl | Wirkung |
+|---|---|
+| `npm start` | Bauen und lokal anzeigen |
+| `npm test` | Bauen und prüfen, braucht Chrome (Pfad über `CHROME` änderbar) |
+
+**Geprüft** werden unter anderem Links, Filme, Bedienung mit Maus und Tastatur, Handyformat, reduzierte Bewegung, sechs Bildschirmbreiten, Ladegewicht und dass keine fremden Server angefragt werden. **Noch nicht geprüft** sind echte Handys und andere Browser als Chrome.
+
+## Was noch fehlt
+
+- Endgültiger Name und Adresse
+- Impressum und Datenschutzerklärung
+- Rückweg zum Schrank in Fundling und Schrottgott
+- Test auf echten Handys
+
+## Herkunft und Rechte
+
+| Material | Herkunft | Rechte |
+|---|---|---|
+| Code der Seite und Nachtpost | von Claude geschrieben | keine Lizenz festgelegt |
+| Figuren, Schubladen, Bühnen | aus dem Code der drei Spiele gezeichnet, mit Three.js gerendert | keine Lizenz festgelegt |
+| Spielausschnitte | automatisch in den echten Spielen aufgenommen | keine Lizenz festgelegt |
+| Schriften: Caprasimo, Instrument Sans, Federo, Alegreya Sans, Reenie Beanie | [Fontsource](https://fontsource.org) | SIL Open Font License, Texte liegen neben den Dateien |
+
+Der Quellcode ist einsehbar, aber ohne Lizenz nicht zur freien Weiterverwendung gedacht. Für Fundling und Schrottgott gilt, was in deren Repos steht.
