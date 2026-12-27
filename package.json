@@ -1,6 +1,6 @@
 {
   "name": "wunderfach",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Olivers Browserspiele in einem Schrank. Jede Schublade ist ein Spiel.",
   "private": true,
   "type": "module",
@@ -10,11 +10,12 @@
   "scripts": {
     "build": "node bauen.mjs",
     "start": "node bauen.mjs && node server.mjs",
-    "test": "node bauen.mjs && node pruefen.mjs",
+    "test": "node bauen.mjs https://oliverwebdev.github.io/wunderfach && node pruefen.mjs",
     "figuren": "node werkstatt/ausschneiden.mjs",
     "schubladen": "node werkstatt/rendern.mjs alles",
     "buehnen": "node werkstatt/rendern.mjs breit",
-    "filme": "node werkstatt/filmen.mjs"
+    "filme": "node werkstatt/filmen.mjs",
+    "seite": "node bauen.mjs https://oliverwebdev.github.io/wunderfach"
   },
   "devDependencies": {
     "@fontsource-variable/instrument-sans": "6.0.0",
@@ -26,5 +27,8 @@
     "playwright-core": "1.66.1",
     "sharp": "0.35.6",
     "three": "0.188.0"
-  }
+  },
+  "license": "MIT",
+  "homepage": "https://oliverwebdev.github.io/wunderfach/",
+  "repository": "github:Oliverwebdev/wunderfach"
 }

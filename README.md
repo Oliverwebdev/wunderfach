@@ -4,6 +4,10 @@
 
 Wunderfach ist ein Schrank voller kostenloser Browserspiele. Jede Schublade öffnet eine kleine Welt, die mit einer seltsamen Frage beginnt.
 
+### [Den Schrank öffnen](https://oliverwebdev.github.io/wunderfach/)
+
+Kostenlos, ohne Anmeldung, ohne Installation.
+
 Ein Projekt von Oliver, gemeinsam mit Claude und GPT entwickelt. Claude übernimmt die technische Umsetzung, GPT hinterfragt Entwürfe und Entscheidungen. Oliver gibt die Richtung vor und entscheidet, was bleibt.
 
 [English version](README.en.md) · [Wie die Seite entstanden ist](docs/ENTSTEHUNG.md) · [Ein Spiel aufnehmen](CONTRIBUTING.md) · [Änderungen](CHANGELOG.md)
@@ -11,8 +15,6 @@ Ein Projekt von Oliver, gemeinsam mit Claude und GPT entwickelt. Claude übernim
 ![Der gelbe Schrank: Drei Schubladen gehen nacheinander auf](docs/bilder/schrank.gif)
 
 [Dasselbe als Standbild](docs/bilder/schrank.jpg)
-
-> **Stand:** Die Seite ist fertig gebaut, aber noch nicht online. „Wunderfach“ ist ein Arbeitstitel. Fundling und Schrottgott kannst du schon spielen.
 
 ## Was in den Schubladen liegt
 
@@ -34,11 +36,11 @@ Ein Projekt von Oliver, gemeinsam mit Claude und GPT entwickelt. Claude übernim
 
 ### Nachtpost, um etwas zu fühlen
 
-![Nachtpost: eine Botin mit rotem Schal und leuchtendem Brief in einer nächtlichen Stadt](docs/bilder/nachtpost.jpg)
+[![Nachtpost: eine Botin mit rotem Schal und leuchtendem Brief in einer nächtlichen Stadt](docs/bilder/nachtpost.jpg)](https://oliverwebdev.github.io/wunderfach/spielen/nachtpost/)
 
 *Was wäre, wenn ungesagte Worte einen Schatten werfen?* Fünf Briefe durch eine Stadt tragen, in der es nicht mehr Morgen wird.
 
-Nachtpost liegt in diesem Repo und startet mit der Seite: [Quellcode ansehen](spiele/nachtpost)
+**[Nachtpost spielen](https://oliverwebdev.github.io/wunderfach/spielen/nachtpost/)** oder [Quellcode ansehen](spiele/nachtpost)
 
 ## Selbst ausprobieren
 
@@ -72,11 +74,13 @@ GPT hat nur Bildschirmfotos und Claudes Berichte gesehen, nicht den Code und nic
 
 ## Wo die Spiele laufen
 
+Die Seite liegt auf GitHub Pages. Jeder Push auf `main` wird geprüft und nur dann veröffentlicht, wenn alles besteht.
+
 | Spiel | Läuft | Warum |
 |---|---|---|
 | Schrottgott | extern auf GitHub Pages | Spielstände liegen im Browser und hängen an der Adresse |
 | Fundling | extern auf Render | derselbe Grund |
-| Nachtpost | in dieser Seite unter `/spielen/nachtpost/` | hatte noch keine öffentliche Adresse |
+| Nachtpost | in dieser Seite unter `/spielen/nachtpost/` | hatte noch keine eigene Adresse |
 
 ## Technik
 
@@ -100,18 +104,18 @@ Reines HTML, CSS und etwas JavaScript, ohne Framework. Ein Build-Skript erzeugt 
 
 ## Was noch fehlt
 
-- Endgültiger Name und Adresse
-- Impressum und Datenschutzerklärung
+- Impressum
 - Rückweg zum Schrank in Fundling und Schrottgott
 - Test auf echten Handys
 
-## Herkunft und Rechte
+## Herkunft und Lizenz
 
-| Material | Herkunft | Rechte |
+Das Projekt ist für alle da. Du darfst es nutzen, verändern und weitergeben.
+
+| Material | Herkunft | Lizenz |
 |---|---|---|
-| Code der Seite und Nachtpost | von Claude geschrieben | keine Lizenz festgelegt |
-| Figuren, Schubladen, Bühnen | aus dem Code der drei Spiele gezeichnet, mit Three.js gerendert | keine Lizenz festgelegt |
-| Spielausschnitte | automatisch in den echten Spielen aufgenommen | keine Lizenz festgelegt |
+| Code der Seite und von Nachtpost | von Claude geschrieben | [MIT](LICENSE) |
+| Bilder, Filme und Texte | aus dem Code der drei Spiele gezeichnet, mit Three.js gerendert oder in den echten Spielen aufgenommen, Texte von Claude und GPT | [CC BY 4.0](LICENSE-MEDIEN.md) |
 | Schriften: Caprasimo, Instrument Sans, Federo, Alegreya Sans, Reenie Beanie | [Fontsource](https://fontsource.org) | SIL Open Font License, Texte liegen neben den Dateien |
 
-Der Quellcode ist einsehbar, aber ohne Lizenz nicht zur freien Weiterverwendung gedacht. Für Fundling und Schrottgott gilt, was in deren Repos steht.
+Für Fundling und Schrottgott gilt, was in deren Repos steht.

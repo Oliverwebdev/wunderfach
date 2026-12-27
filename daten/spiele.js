@@ -1,7 +1,7 @@
 // Ein neues Spiel ist ein neuer Eintrag (und eine Bühne in werkstatt/schublade.js). Alles andere baut sich daraus.
 // seit: Datum der Aufnahme, z. B. '2027-02-01'. Dann trägt die Schublade 30 Tage lang „Neu im Fach“. Der Grundstock hat keins.
 export const spiele = [
-  { id: 'schrottgott', name: 'Schrottgott', lust: 'Dampf ablassen', frage: 'Was wäre, wenn der Schrott zurückschlägt?', seit: null, adresse: 'https://oliverwebdev.github.io/schrottgott/', farbe: '#38233f', danach: 'nachtpost',
+  { id: 'schrottgott', name: 'Schrottgott', lust: 'Dampf ablassen', frage: 'Was wäre, wenn der Schrott zurückschlägt?', seit: null, adresse: 'https://oliverwebdev.github.io/schrottgott/', farbe: '#38233f', danach: 'nachtpost', hinweis: 'Die Seite liegt ebenfalls bei GitHub Pages und lädt ihre Schriften von Google, dabei sieht auch Google deine IP-Adresse. Der Spielstand bleibt in deinem Browser.',
     prinzip: 'Du bist ein ausrangierter Reparaturroboter, und die Müllabfuhr will dich holen. Halte Welle um Welle durch und schweiß aus Haushaltsgeräten immer verrücktere Waffen zusammen.',
     eckdaten: [['Dauer', 'So lange du überlebst'], ['Geräte', 'PC empfohlen, Touch wird unterstützt'], ['Preis', 'Kostenlos im Browser']],
     film: 'Welle 11. Toaster, Gans, Kühlschrank und Lautsprecher erledigen das Schießen, du läufst.',
@@ -9,7 +9,7 @@ export const spiele = [
     steuerung: [['Laufen', 'WASD, Pfeiltasten oder Finger ziehen'], ['Schießen', 'Passiert von allein'], ['Ausweichen', 'Leertaste oder Dash-Knopf, sobald du die Fähigkeit „Notausgang“ hast'], ['Pause', 'P, Esc oder Pause-Knopf']],
     speichern: 'Spielstand, Roboter und Baupläne liegen nur in deinem Browser. Einzelne Roboter kannst du als Code an Freunde schicken.',
     streit: { titel: 'Dürfen Waffen eifersüchtig sein?', text: [['GPT', 'wollte Waffen mit Persönlichkeit, auch mit Eifersucht als Nachteil.'], ['Claude', 'hielt dagegen: „Eifersucht als Strafe nervt, wenn man 6 Waffen automatisch feuert.“'], ['Im Spiel', 'ist jede Laune jetzt ein Tausch. Eine eifersüchtige Waffe macht 25 Prozent mehr Schaden, solange sie deine stärkste ist. Sonst 10 Prozent weniger.']], mehr: ['Der ganze Code auf GitHub', 'https://github.com/Oliverwebdev/schrottgott'] } },
-  { id: 'fundling', name: 'Fundling', lust: 'Ruhe finden', frage: 'Was wäre, wenn ein Fingerhut ein Hut wäre?', seit: null, adresse: 'https://fundling.onrender.com', farbe: '#2f6463', danach: 'schrottgott', zuerst: true,
+  { id: 'fundling', name: 'Fundling', lust: 'Ruhe finden', frage: 'Was wäre, wenn ein Fingerhut ein Hut wäre?', seit: null, adresse: 'https://fundling.onrender.com', farbe: '#2f6463', danach: 'schrottgott', hinweis: 'Das Spiel liegt beim Anbieter Render, der beim Aufrufen deine IP-Adresse sieht. Der Spielstand bleibt in deinem Browser.', zuerst: true,
     prinzip: 'In einer Schublade wohnt ein kleines Wesen, das nicht weiß, wozu unsere Dinge da sind. Es rät, und du bestätigst mit Streicheln, was es glauben soll.',
     eckdaten: [['Dauer', 'Ein paar Minuten, gern jeden Tag'], ['Geräte', 'PC empfohlen, Touch wird unterstützt'], ['Preis', 'Kostenlos im Browser']],
     film: 'Ein Fingerhut, drei Vermutungen: Hut, Trommel oder Versteck. Was stimmt, entscheidest du.',
